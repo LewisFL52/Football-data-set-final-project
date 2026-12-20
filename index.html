@@ -11,6 +11,17 @@
 </head>
 <body>
   <h1>Top 100 most expensive football transfers</h1>
+<p id="stat"></p>
+<label for="decade">Show transfers from: </label>
+<select id="decade">
+  <option value="all">All years</option>
+  <option value="2000">2000s</option>
+  <option value="2010">2010s</option>
+  <option value="2020">2020s</option>
+</select>
+<div style="max-width: 800px; margin: 20px 0;">
+  <canvas id="myChart"></canvas>
+</div>
   <table id="dataTable">
     <thead>
       <tr>
