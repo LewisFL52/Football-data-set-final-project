@@ -17,7 +17,7 @@ Papa.parse('data.csv', {
         <td>${row.Position}</td>
         <td>${row.Total_Fee_EUR_Millions}</td>
         <td>${row.To club}</td>
-        <td>${row.To league}</td>
+        <td>${row.To League}</td>
       `;
  
       tbody.appendChild(tr); 
