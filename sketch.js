@@ -6,11 +6,11 @@ Papa.parse('data.csv', {
     console.log("running");
     console.log(results.data);
     const tbody = document.querySelector('#dataTable tbody');
- 
+
     results.data.forEach(row => {
- 
+
       const tr = document.createElement('tr');
- 
+
       tr.innerHTML = `
         <td>${row.Player}</td>
         <td>${row.Year}</td>
@@ -19,17 +19,11 @@ Papa.parse('data.csv', {
         <td>${row.To_Club}</td>
         <td>${row.To_League}</td>
       `;
- 
-      tbody.appendChild(tr); 
+
+      tbody.appendChild(tr);
     });
-  },
- 
-  error: function(err) {
-    console.error("FAILED");
-    console.error(err);
-  }
-});
- const stat = document.querySelector('#stat');
+
+    const stat = document.querySelector('#stat');
     const decade = document.querySelector('#decade');
     const chartCanvas = document.querySelector('#myChart');
     let myChart;
@@ -106,3 +100,10 @@ Papa.parse('data.csv', {
 
       drawChart(filtered);
     });
+  },
+
+  error: function(err) {
+    console.error("FAILED");
+    console.error(err);
+  }
+});
