@@ -32,82 +32,80 @@ console.error("FAILED");
 console.error(err);
 }
 });
-const stat = document.querySelector('#stat');
-const decade = document.querySelector('#decade');
-const chartCanvas = document.querySelector('#myChart');
-let myChart;
+ const stat = document.querySelector('#stat');
+    const decade = document.querySelector('#decade');
+    const chartCanvas = document.querySelector('#myChart');
+    let myChart;
 
-```
-const drawChart = rows => {
+    const drawChart = rows => {
 
-  // add up the money for each league
-  const leagueTotals = {};
+      // add up the money for each league
+      const leagueTotals = {};
 
-  rows.forEach(row => {
-    const league = row.To_League;
-    if (!league) return;
-    if (!leagueTotals[league]) leagueTotals[league] = 0;
-    leagueTotals[league] += Number(row.Total_Fee_EUR_Millions);
-  });
+      rows.forEach(row => {
+        const league = row.To_League;
+        if (!league) return;
+        if (!leagueTotals[league]) leagueTotals[league] = 0;
+        leagueTotals[league] += Number(row.Total_Fee_EUR_Millions);
+      });
 
-  // draw the chart
-  if (myChart) myChart.destroy();
+      // draw the chart
+      if (myChart) myChart.destroy();
 
-  myChart = new Chart(chartCanvas, {
-    type: 'bar',
-    data: {
-      labels: Object.keys(leagueTotals),
-      datasets: [{
-        label: 'Total fees paid (EUR millions)',
-        data: Object.values(leagueTotals)
-      }]
-    }
-  });
+      myChart = new Chart(chartCanvas, {
+        type: 'bar',
+        data: {
+          labels: Object.keys(leagueTotals),
+          datasets: [{
+            label: 'Total fees paid (EUR millions)',
+            data: Object.values(leagueTotals)
+          }]
+        }
+      });
 
-  // work out how concentrated the money is
-  const clubTotals = {};
-  let total = 0;
+      // work out how concentrated the money is
+      const clubTotals = {};
+      let total = 0;
 
-  rows.forEach(row => {
-    const club = row.To_Club;
-    if (!club) return;
-    const fee = Number(row.Total_Fee_EUR_Millions);
-    if (!clubTotals[club]) clubTotals[club] = 0;
-    clubTotals[club] += fee;
-    total += fee;
-  });
+      rows.forEach(row => {
+        const club = row.To_Club;
+        if (!club) return;
+        const fee = Number(row.Total_Fee_EUR_Millions);
+        if (!clubTotals[club]) clubTotals[club] = 0;
+        clubTotals[club] += fee;
+        total += fee;
+      });
 
-  if (total === 0) {
-    stat.textContent = 'No transfers in this period.';
-    return;
-  }
+      if (total === 0) {
+        stat.textContent = 'No transfers in this period.';
+        return;
+      }
 
-  const amounts = Object.values(clubTotals).sort((a, b) => b - a);
-  const top5 = amounts.slice(0, 5).reduce((sum, n) => sum + n, 0);
-  const share = Math.round(top5 / total * 100);
+      const amounts = Object.values(clubTotals).sort((a, b) => b - a);
+      const top5 = amounts.slice(0, 5).reduce((sum, n) => sum + n, 0);
+      const share = Math.round(top5 / total * 100);
 
-  stat.textContent = `The top 5 buying clubs account for ${share}% of the money in this table.`;
-};
+      stat.textContent = `The top 5 buying clubs account for ${share}% of the money in this table.`;
+    };
 
-// draw it once using all the data
-drawChart(results.data);
+    // draw it once using all the data
+    drawChart(results.data);
 
-// redraw when the dropdown changes
-decade.addEventListener('change', () => {
-  const chosen = decade.value;
+    // redraw when the dropdown changes
+    decade.addEventListener('change', () => {
+      const chosen = decade.value;
 
-  const filtered = results.data.filter(row => {
-    if (chosen === 'all') return true;
-    return Number(row.Year) >= Number(chosen) && Number(row.Year) < Number(chosen) + 10;
-  });
+      const filtered = results.data.filter(row => {
+        if (chosen === 'all') return true;
+        return Number(row.Year) >= Number(chosen) && Number(row.Year) < Number(chosen) + 10;
+      });
 
-  // hide or show the table rows already on the page
-  document.querySelectorAll('#dataTable tbody tr').forEach(tr => {
-    const year = Number(tr.children[1].textContent);
-    const show = chosen === 'all' || (year >= Number(chosen) && year < Number(chosen) + 10);
-    tr.style.display = show ? '' : 'none';
-  });
+      // hide or show the table rows already on the page
+      document.querySelectorAll('#dataTable tbody tr').forEach(tr => {
+        const year = Number(tr.children[1].textContent);
+        const show = chosen === 'all' || (year >= Number(chosen) && year < Number(chosen) + 10);
+        tr.style.display = show ? '' : 'none';
+      });
 
-  drawChart(filtered);
-});
-```
+      drawChart(filtered);
+    });
