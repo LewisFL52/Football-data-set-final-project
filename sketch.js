@@ -65,6 +65,7 @@ Papa.parse('data.csv', {
         const club = row.To_Club;
         if (!club) return;
         const fee = Number(row.Total_Fee_EUR_Millions);
+        if (isNaN(fee)) { console.log('Check this row:', row); return; }
         if (!clubTotals[club]) clubTotals[club] = 0;
         clubTotals[club] += fee;
         total += fee;
