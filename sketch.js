@@ -1,29 +1,38 @@
-Papa.parse('data.csv', {
-  download: true,
-  header: true,
-  skipEmptyLines: true,
-  complete: function(results) {
-    console.log("running");
-    console.log(results.data);
-    const tbody = document.querySelector('#dataTable tbody');
+Papa.parse('data.csv', \{
+download: true,
+header: true,
+skipEmptyLines: true,
+complete: function(results) \{
+console.log("running");
+console.log(results.data);
+const tbody = document.querySelector('#dataTable tbody');
 
-    results.data.forEach(row => {
+```
+results.data.forEach(row => {
 
-      const tr = document.createElement('tr');
+  const tr = document.createElement('tr');
 
-      tr.innerHTML = `
-        <td>${row.Player}</td>
-        <td>${row.Year}</td>
-        <td>${row.Position}</td>
-        <td>${row.Total_Fee_EUR_Millions}</td>
-        <td>${row.To_Club}</td>
-        <td>${row.To_League}</td>
-      `;
+  tr.innerHTML = `
+    <td>${row.Player}</td>
+    <td>${row.Year}</td>
+    <td>${row.Position}</td>
+    <td>${row.Total_Fee_EUR_Millions}</td>
+    <td>${row.To_Club}</td>
+    <td>${row.To_League}</td>
+  `;
 
-      tbody.appendChild(tr);
-    });
+  tbody.appendChild(tr); 
+});
+```
 
-    const stat = document.querySelector('#stat');
+},
+
+error: function(err) \{
+console.error("FAILED");
+console.error(err);
+}
+});
+ const stat = document.querySelector('#stat');
     const decade = document.querySelector('#decade');
     const chartCanvas = document.querySelector('#myChart');
     let myChart;
@@ -100,10 +109,3 @@ Papa.parse('data.csv', {
 
       drawChart(filtered);
     });
-  },
-
-  error: function(err) {
-    console.error("FAILED");
-    console.error(err);
-  }
-});
