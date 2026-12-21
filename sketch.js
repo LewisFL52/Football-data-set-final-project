@@ -37,7 +37,7 @@ Papa.parse('data.csv', {
       const leagueTotals = {};
 
       rows.forEach(row => {
-        const league = row.To_League;
+       const league = (row.To_League || '').trim();
         if (!league) return;
         if (!leagueTotals[league]) leagueTotals[league] = 0;
         leagueTotals[league] += Number(row.Total_Fee_EUR_Millions);
