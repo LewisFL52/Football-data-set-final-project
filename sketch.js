@@ -5,32 +5,35 @@ Papa.parse('data.csv', {
   complete: function(results) {
     console.log("running");
     console.log(results.data);
+
     const tbody = document.querySelector('#dataTable tbody');
-
-    results.data.forEach(row => {
-
-      const tr = document.createElement('tr');
-
-      tr.innerHTML = `
-        <td>${row.Player}</td>
-        <td>${row.Year}</td>
-        <td>${row.Position}</td>
-        <td>${row.Total_Fee_EUR_Millions}</td>
-        <td>${row.To_Club}</td>
-        <td>${row.To_League}</td>
-      `;
-
-      tbody.appendChild(tr);
-    });
-
     const stat = document.querySelector('#stat');
     const decade = document.querySelector('#decade');
     const chartCanvas = document.querySelector('#myChart');
     let myChart;
 
-    const drawChart = rows => {
+    const updatePage = rows => {
 
-      // add up the money for each league
+      // PART 1: build the table (your original code)
+      tbody.innerHTML = '';
+
+      rows.forEach(row => {
+
+        const tr = document.createElement('tr');
+
+        tr.innerHTML = `
+          <td>${row.Player}</td>
+          <td>${row.Year}</td>
+          <td>${row.Position}</td>
+          <td>${row.Total_Fee_EUR_Millions}</td>
+          <td>${row.To_Club}</td>
+          <td>${row.To_League}</td>
+        `;
+
+        tbody.appendChild(tr);
+      });
+
+      // PART 2: add up the money for each league
       const leagueTotals = {};
 
       rows.forEach(row => {
@@ -40,7 +43,7 @@ Papa.parse('data.csv', {
         leagueTotals[league] += Number(row.Total_Fee_EUR_Millions);
       });
 
-      // draw the chart
+      // PART 3: draw the chart
       if (myChart) myChart.destroy();
 
       myChart = new Chart(chartCanvas, {
@@ -54,7 +57,7 @@ Papa.parse('data.csv', {
         }
       });
 
-      // work out how concentrated the money is
+      // PART 4: work out how concentrated the money is
       const clubTotals = {};
       let total = 0;
 
@@ -79,10 +82,10 @@ Papa.parse('data.csv', {
       stat.textContent = `The top 5 buying clubs account for ${share}% of the money in this table.`;
     };
 
-    // draw it once using all the data
-    drawChart(results.data);
+    // run it once with all the data
+    updatePage(results.data);
 
-    // redraw when the dropdown changes
+    // PART 5: re-run it when the dropdown changes
     decade.addEventListener('change', () => {
       const chosen = decade.value;
 
@@ -91,14 +94,7 @@ Papa.parse('data.csv', {
         return Number(row.Year) >= Number(chosen) && Number(row.Year) < Number(chosen) + 10;
       });
 
-      // hide or show the table rows already on the page
-      document.querySelectorAll('#dataTable tbody tr').forEach(tr => {
-        const year = Number(tr.children[1].textContent);
-        const show = chosen === 'all' || (year >= Number(chosen) && year < Number(chosen) + 10);
-        tr.style.display = show ? '' : 'none';
-      });
-
-      drawChart(filtered);
+      updatePage(filtered);
     });
   },
 
