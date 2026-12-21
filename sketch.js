@@ -1,38 +1,30 @@
-Papa.parse('data.csv', \{
-download: true,
-header: true,
-skipEmptyLines: true,
-complete: function(results) \{
-console.log("running");
-console.log(results.data);
-const tbody = document.querySelector('#dataTable tbody');
+Papa.parse('data.csv', {
+  download: true,
+  header: true,
+  skipEmptyLines: true,
+  transformHeader: header => header.replace(/^\uFEFF/, '').trim(),
+  complete: function(results) {
+    console.log("running");
+    console.log(results.data);
+    const tbody = document.querySelector('#dataTable tbody');
 
-```
-results.data.forEach(row => {
+    results.data.forEach(row => {
 
-  const tr = document.createElement('tr');
+      const tr = document.createElement('tr');
 
-  tr.innerHTML = `
-    <td>${row.Player}</td>
-    <td>${row.Year}</td>
-    <td>${row.Position}</td>
-    <td>${row.Total_Fee_EUR_Millions}</td>
-    <td>${row.To_Club}</td>
-    <td>${row.To_League}</td>
-  `;
+      tr.innerHTML = `
+        <td>${row.Player}</td>
+        <td>${row.Year}</td>
+        <td>${row.Position}</td>
+        <td>${row.Total_Fee_EUR_Millions}</td>
+        <td>${row.To_Club}</td>
+        <td>${row.To_League}</td>
+      `;
 
-  tbody.appendChild(tr); 
-});
-```
+      tbody.appendChild(tr);
+    });
 
-},
-
-error: function(err) \{
-console.error("FAILED");
-console.error(err);
-}
-});
- const stat = document.querySelector('#stat');
+    const stat = document.querySelector('#stat');
     const decade = document.querySelector('#decade');
     const chartCanvas = document.querySelector('#myChart');
     let myChart;
@@ -43,10 +35,11 @@ console.error(err);
       const leagueTotals = {};
 
       rows.forEach(row => {
-        const league = row.To_League;
-        if (!league) return;
+        const league = (row.To_League || '').trim();
+        const fee = Number(row.Total_Fee_EUR_Millions);
+        if (!league || isNaN(fee)) return;
         if (!leagueTotals[league]) leagueTotals[league] = 0;
-        leagueTotals[league] += Number(row.Total_Fee_EUR_Millions);
+        leagueTotals[league] += fee;
       });
 
       // draw the chart
@@ -68,9 +61,13 @@ console.error(err);
       let total = 0;
 
       rows.forEach(row => {
-        const club = row.To_Club;
-        if (!club) return;
+        const club = (row.To_Club || '').trim();
         const fee = Number(row.Total_Fee_EUR_Millions);
+        if (!club) return;
+        if (isNaN(fee)) {
+          console.log('Check this row:', row);
+          return;
+        }
         if (!clubTotals[club]) clubTotals[club] = 0;
         clubTotals[club] += fee;
         total += fee;
@@ -109,3 +106,10 @@ console.error(err);
 
       drawChart(filtered);
     });
+  },
+
+  error: function(err) {
+    console.error("FAILED");
+    console.error(err);
+  }
+});
