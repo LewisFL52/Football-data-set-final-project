@@ -2,6 +2,7 @@ Papa.parse('data.csv', {
   download: true,
   header: true,
   skipEmptyLines: true,
+  transform: value => value.trim(),
   complete: function(results) {
     console.log("running");
     console.log(results.data);
