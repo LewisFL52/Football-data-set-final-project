@@ -49,9 +49,3 @@ h1 {
 th, td {
   text-align: center !important;
 }
-.question {
-  text-align: center;
-  font-size: 20px;
-  font-style: italic;
-  color: #2c3e50;
-}
