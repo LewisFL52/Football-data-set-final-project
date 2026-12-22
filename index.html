@@ -7,6 +7,17 @@
 <p style="text-align: center;">To what extent is spending on football's most expensive transfers concentrated among a small number of clubs and leagues?</p>
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script>
+Chart.register({
+  id: "highlightHighest",
+  beforeUpdate(chart) {
+    const data = chart.data.datasets[0].data.map(Number);
+    const highest = Math.max(...data);
+    chart.data.datasets[0].backgroundColor =
+      data.map(value => value === highest ? "#1d4ed8" : "#c5ccd6");
+  }
+});
+</script>
   <script src="sketch.js"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
