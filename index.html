@@ -14,7 +14,7 @@ Chart.register({
     const data = chart.data.datasets[0].data.map(Number);
     const sorted = [...data].sort((a, b) => b - a);
     const allYears = document.getElementById("decade").value === "all";
-    const cutoff = allYears ? sorted[1] : sorted[0];
+   const cutoff = data.length > 2 ? sorted[1] : sorted[0];
     chart.data.datasets[0].backgroundColor =
       data.map(value => value >= cutoff ? "#1d4ed8" : "#c5ccd6");
   }
