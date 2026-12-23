@@ -12,9 +12,11 @@ Chart.register({
   id: "highlightHighest",
   beforeUpdate(chart) {
     const data = chart.data.datasets[0].data.map(Number);
-    const highest = Math.max(...data);
+    const sorted = [...data].sort((a, b) => b - a);
+    const allYears = document.getElementById("decade").value === "all";
+    const cutoff = allYears ? sorted[1] : sorted[0];
     chart.data.datasets[0].backgroundColor =
-      data.map(value => value === highest ? "#1d4ed8" : "#c5ccd6");
+      data.map(value => value >= cutoff ? "#1d4ed8" : "#c5ccd6");
   }
 });
 </script>
