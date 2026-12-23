@@ -85,6 +85,7 @@ Papa.parse('data.csv', {
     };
 
     // run it once with all the data
+    results.data.sort((a, b) => b.Total_Fee_EUR_Millions - a.Total_Fee_EUR_Millions);
     updatePage(results.data);
 
     // PART 5: re-run it when the dropdown changes
